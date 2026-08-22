@@ -186,7 +186,7 @@ diversio-engineer-i-hris-preview/
 
 ## 12. AI-assisted development
 
-I used Codex during development, but I broke the work into stages instead of asking it to generate the whole application blindly. I worked through project setup, parsing, validation, hierarchy analysis, Django integration, UI simplification, testing, and final cleanup. I ran tests and Django checks after the implementation stages, reviewed the generated code, and manually tested the supplied sample and a different synthetic CSV.
+I used Codex during development, at first i planned and designed the flow and architecture and then I broke the work into stages instead of asking it to generate the whole application blindly, and then implemented and integrated them. I worked through project setup, parsing, validation, hierarchy analysis, Django integration, UI simplification, testing, and final cleanup. I ran tests and Django checks after the implementation stages, reviewed the generated code, and manually tested the supplied sample and a different synthetic CSV.
 
 One concrete simplification was removing the idea of separate `SourceRow` and `Employee` domain types. They duplicated the same fields, so I kept one frozen `EmployeeRecord` data container and used plain functions for the business logic. I also removed redundant root calculation and sample-specific correctness assertions during the final cleanup.
 
