@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+.venv/
+venv/
+env/
+
+.pytest_cache/
+.coverage
+htmlcov/
+
+db.sqlite3
+staticfiles/
+.DS_Store
+
+# Local development / private notes
+.vscode/
+AGENTS.md
+docs/

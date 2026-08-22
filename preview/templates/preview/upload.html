@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HRIS Import Preview</title>
+    <style>
+        body { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; color: #172033; font: 15px/1.5 sans-serif; background: #f5f7fa; }
+        section { margin: 1.5rem 0; padding: 1rem; border: 1px solid #d5dce5; border-radius: 6px; background: #fff; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: .55rem; border-bottom: 1px solid #e1e6ed; text-align: left; vertical-align: top; }
+        th { color: #52627a; font-size: .85rem; }
+        .error { padding: .75rem; border: 1px solid #e5a5a0; color: #a5221a; background: #fff2f1; }
+        .success { color: #237a57; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>HRIS Import Preview</h1>
+        <p>Review employee identities and reporting relationships before importing HRIS data.</p>
+
+        <section>
+            <h2>Upload CSV</h2>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <label for="csv-file">HRIS CSV file</label>
+                <input id="csv-file" name="file" type="file" accept=".csv,text/csv" required>
+                <button type="submit">Preview import</button>
+            </form>
+        </section>
+
+        {% if upload_error %}<p class="error" role="alert">{{ upload_error }}</p>{% endif %}
+
+        {% if has_preview %}
+            <section>
+                <h2>Summary</h2>
+                <table>
+                    <tr><th>Total source rows</th><td>{{ total_source_rows }}</td></tr>
+                    <tr><th>Accepted employees</th><td>{{ accepted_employees|length }}</td></tr>
+                    <tr><th>Validation errors</th><td>{{ validation_errors|length }}</td></tr>
+                    <tr><th>Reporting cycles</th><td>{{ cyclic_employee_ids|length }}</td></tr>
+                </table>
+            </section>
+
+            <section>
+                <h2>Accepted employees</h2>
+                {% if accepted_employees %}
+                    <table>
+                        <thead><tr><th>Source row</th><th>Employee ID</th><th>Name</th><th>Email</th><th>Department</th></tr></thead>
+                        <tbody>
+                            {% for employee in accepted_employees %}
+                                <tr><td>{{ employee.source_row_number }}</td><td>{{ employee.employee_id }}</td><td>{{ employee.employee_name }}</td><td>{{ employee.email }}</td><td>{{ employee.department }}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}<p>No employees were accepted for analysis.</p>{% endif %}
+            </section>
+
+            <section>
+                <h2>Validation errors</h2>
+                {% if validation_errors %}
+                    <table>
+                        <thead><tr><th>Source row</th><th>Employee ID</th><th>Message</th></tr></thead>
+                        <tbody>
+                            {% for error in validation_errors %}
+                                <tr><td>{{ error.source_row_number }}</td><td>{{ error.employee_id|default:"—" }}</td><td>{{ error.message }}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}<p class="success">No validation errors.</p>{% endif %}
+            </section>
+
+            <section>
+                <h2>Root employees</h2>
+                {% if roots %}<ul>{% for employee in roots %}<li>{{ employee.employee_id }} — {{ employee.employee_name }}</li>{% endfor %}</ul>
+                {% else %}<p>No root employees.</p>{% endif %}
+            </section>
+
+            <section>
+                <h2>Managers and direct reports</h2>
+                {% if manager_summaries %}
+                    <table>
+                        <thead><tr><th>Manager ID</th><th>Manager name</th><th>Direct reports</th></tr></thead>
+                        <tbody>
+                            {% for manager in manager_summaries %}
+                                <tr><td>{{ manager.employee_id }}</td><td>{{ manager.employee_name }}</td><td>{{ manager.direct_report_count }}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}<p>No managers with resolved direct reports.</p>{% endif %}
+            </section>
+
+            <section>
+                <h2>Reporting cycle members</h2>
+                {% if cyclic_employee_ids %}<ul>{% for employee_id in cyclic_employee_ids %}<li>{{ employee_id }}</li>{% endfor %}</ul>
+                {% else %}<p class="success">No reporting cycles detected.</p>{% endif %}
+            </section>
+        {% endif %}
+    </main>
+</body>
+</html>
