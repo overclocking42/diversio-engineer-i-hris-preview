@@ -9,7 +9,6 @@ def find_roots(
     accepted_employees: Iterable[EmployeeRecord],
     manager_links: dict[str, str],
 ) -> list[EmployeeRecord]:
-    
     """Return accepted employees with blank manager fields and no link."""
 
     return [
@@ -25,7 +24,6 @@ def direct_report_summaries(
     accepted_employees: Iterable[EmployeeRecord],
     manager_links: dict[str, str],
 ) -> list[dict[str, str | int]]:
-    
     """Return managers with at least one valid direct report."""
 
     accepted_employees = list(accepted_employees)

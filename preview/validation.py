@@ -12,7 +12,6 @@ ValidationError: TypeAlias = dict[str, int | str | None]
 def validate_identities(
     records: Iterable[EmployeeRecord],
 ) -> tuple[list[EmployeeRecord], list[ValidationError]]:
-    
     """Return identity-valid records and row-level identity errors."""
 
     records = list(records)
@@ -60,7 +59,6 @@ def validate_identities(
 def build_lookup_indexes(
     identity_valid_records: Iterable[EmployeeRecord],
 ) -> tuple[dict[str, EmployeeRecord], dict[str, EmployeeRecord]]:
-
     """Build ID and email indexes from identity-valid records only."""
 
     employees_by_id: dict[str, EmployeeRecord] = {}
@@ -81,7 +79,6 @@ def validate_and_build_lookup_indexes(
     dict[str, EmployeeRecord],
     dict[str, EmployeeRecord],
 ]:
-
     """Validate identities and build indexes for the accepted records."""
 
     identity_valid_records, errors = validate_identities(records)
@@ -94,7 +91,6 @@ def resolve_manager_relationships(
     employees_by_id: dict[str, EmployeeRecord],
     employees_by_email: dict[str, EmployeeRecord],
 ) -> tuple[dict[str, str], list[ValidationError]]:
-
     """Resolve valid manager links and manager errors."""
 
     relationships: dict[str, str] = {}

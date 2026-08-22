@@ -4,26 +4,15 @@
 
 The commands below are for macOS/Linux.
 
-### If Django 6.0.3 is already installed
-
 ```bash
 git clone https://github.com/overclocking42/diversio-engineer-i-hris-preview.git
 
 cd diversio-engineer-i-hris-preview
 
-python3 manage.py check
+python3 -m venv .venv
+source .venv/bin/activate
 
-python3 manage.py test
-
-python3 manage.py runserver
-```
-
-### If Django 6.0.3 is not installed
-
-```bash
-git clone <repository-url>
-
-cd diversio-engineer-i-hris-preview
+python3 -m pip install -r requirements.txt
 
 python3 manage.py check
 
