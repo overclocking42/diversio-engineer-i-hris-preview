@@ -7,7 +7,7 @@ The commands below are for macOS/Linux.
 ### If Django 6.0.3 is already installed
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/overclocking42/diversio-engineer-i-hris-preview.git
 
 cd diversio-engineer-i-hris-preview
 
